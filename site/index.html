@@ -23,7 +23,7 @@
   <a class="brand" href="#top">Ibrija Musfique</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
   <nav id="links" aria-label="Main">
-    <a href="#about">About</a><a href="#career-journey">Career</a><a href="#education">Education</a><a href="#global">Global</a><a href="blog.html">Blog</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#story">Story</a><a href="#career-journey">Career</a><a href="#education">Education</a><a href="#global">Global</a><a href="blog.html">Blog</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -60,6 +60,79 @@
 <a href="#internal-auditor"><b>2025</b><strong>Internal Auditor</strong><span>Norsk Hydro</span></a>
 <a href="#senior-internal-auditor"><b>2026</b><strong>Senior Internal Auditor</strong><span>Norsk Hydro</span></a><!--/battery--></nav></div>
 </section>
+
+<!--story: remove everything between these two marks, the "Story" link above and the site/story folder to take this section out-->
+<link rel="stylesheet" href="story/story.css">
+<section class="story" id="story" aria-label="Follow the metal">
+  <div class="stage">
+    <canvas id="story-canvas" aria-hidden="true"></canvas>
+    <div class="chapters">
+      <div class="ch intro">
+        <h2>Follow the metal</h2>
+        <p>One piece of aluminium travels from the ground into a car battery, and back again. Ibrija's career runs along the same road.</p>
+        <p class="moving"><strong>Scroll to travel with it.</strong></p>
+        <a href="#career-journey">Skip to her career</a>
+      </div>
+      <div class="ch">
+        <img src="story/1.webp" alt="A model of a red bauxite mine at the edge of a forest" width="900" height="700" loading="lazy">
+        <h3>It starts as red earth</h3>
+        <p>Aluminium begins as bauxite, a red ore that is dug out of the ground. Hydro mines it in Brazil.</p>
+        <p>Ibrija audits the company's work along the whole chain, and this is where the chain begins.</p>
+        <a href="#internal-auditor">Internal Auditor, Norsk Hydro</a>
+      </div>
+      <div class="ch">
+        <img src="story/2.webp" alt="A model of a smelter pouring glowing metal beside mountains and a waterfall" width="900" height="700" loading="lazy">
+        <h3>Falling water turns it into metal</h3>
+        <p>The ore is refined into a white powder. Then a powerful electric current splits the powder and leaves pure metal.</p>
+        <p>It takes a huge amount of electricity. In Norway, much of that comes from rivers and waterfalls.</p>
+      </div>
+      <div class="ch">
+        <img src="story/3.webp" alt="A model of a press pushing out a long aluminium profile" width="900" height="700" loading="lazy">
+        <h3>A press gives it a shape</h3>
+        <p>Warm aluminium is pushed through a steel die, like dough through a cutter, and comes out as a long, light, strong profile.</p>
+        <p>Extrusion plants across Europe are part of what Ibrija audits today.</p>
+        <a href="#senior-internal-auditor">Senior Internal Auditor, Norsk Hydro</a>
+      </div>
+      <div class="ch">
+        <img src="story/4.webp" alt="A model of an electric car driving past wind turbines" width="900" height="700" loading="lazy">
+        <h3>Then it goes for a drive</h3>
+        <p>The profiles become the frame around an electric car's battery, hidden under the floor.</p>
+        <p>Ibrija knows cars from the workshop side. She started out looking after service quality for Suzuki across eastern India.</p>
+        <a href="#territory-service-manager">Territory Service Manager, Maruti Suzuki</a>
+      </div>
+      <div class="ch take">
+        <img src="story/5.webp" alt="A model of a car battery pulled apart into five layers" width="900" height="700" loading="lazy">
+        <h3>Take a battery apart</h3>
+        <p class="hint moving">Keep scrolling to pull it open. Drag sideways to turn it, and pick a part to see where it goes next.</p>
+        <div class="parts" id="parts">
+          <details name="part" data-part="lid"><summary>Lid</summary><p>A sheet of aluminium that keeps out water and dirt. <b>It becomes</b> new aluminium, after a trip through the furnace.</p><a href="#internal-auditor">Ibrija audits Hydro, which takes this metal back</a></details>
+          <details name="part" data-part="copper"><summary>Copper bars</summary><p>They carry the current from cell to cell. <b>They become</b> copper again, ready for new wires.</p><a href="#technical-expert-consultant">Ibrija was a technical expert at Hydrovolt, where packs are recycled</a></details>
+          <details name="part" data-part="cells"><summary>Cells</summary><p>This is where the energy is stored. <b>They become</b> black mass, a dark powder holding lithium, nickel, manganese and cobalt.</p><a href="#process-engineer">Ibrija developed processes at Northvolt to recycle lithium-ion batteries</a></details>
+          <details name="part" data-part="plate"><summary>Cooling plate</summary><p>Liquid runs through it to keep the cells at a steady temperature. <b>It becomes</b> aluminium for the next product.</p><a href="#technology-specialist">Ibrija was responsible for recycling technology at Hydro Batteries</a></details>
+          <details name="part" data-part="frame"><summary>Frame</summary><p>Strong profiles that protect everything inside. <b>It becomes</b> new profiles, just like the ones you saw being pressed.</p><a href="#senior-internal-auditor">Hydro Extrusions is one of the areas Ibrija audits</a></details>
+        </div>
+      </div>
+      <div class="ch">
+        <img src="story/6.webp" alt="A model of a recycling plant sorting metal into bins" width="900" height="700" loading="lazy">
+        <h3>Almost everything comes back</h3>
+        <p>At Hydrovolt in Fredrikstad, up to 95% of the metals in a battery can be recovered: aluminium, copper and black mass.</p>
+        <p>Ibrija supported quality control there. Before that, at Northvolt, she worked on the chemistry that turns the powder back into raw metals.</p>
+        <a href="#technical-expert-consultant">Technical Expert Consultant, Hydrovolt</a>
+      </div>
+      <div class="ch last">
+        <img src="story/7.webp" alt="All the models seen from above, joined in a circle of light" width="900" height="700" loading="lazy">
+        <h3>It was a circle all along</h3>
+        <p>The metal goes back to the furnace, not back to the mine. Recycling aluminium takes about 5% of the energy needed to make it new, and it can be done again and again.</p>
+        <p>Each piece that comes round is one less to dig out of the earth. That is the greener future Ibrija works for.</p>
+        <div class="ends"><a class="btn" href="#career-journey">See her career</a><button type="button" id="again">Go round again</button></div>
+        <p class="src">Figures from Hydro: <a href="https://hydro.com/en/aluminium/about-aluminium/aluminium-life-cycle" target="_blank" rel="noopener noreferrer">aluminium life cycle</a> and <a href="https://hydro.com/en/global/media/news/2022/europes-largest-electric-vehicle-battery-recycling-plant-begins-operations" target="_blank" rel="noopener noreferrer">Hydrovolt</a></p>
+      </div>
+    </div>
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="story-ring" cx="50" cy="50" r="44" pathLength="100"/></svg>
+  </div>
+</section>
+<script type="module" src="story/story.js"></script>
+<!--/story-->
 
 <section class="band career" id="career-journey">
   <div class="wrap">
@@ -132,7 +205,9 @@
   <div class="wrap">
     <div class="title row" data-r><h2>Blog</h2><a class="text-link" href="blog.html">All posts</a></div>
     <div class="cards" id="posts"><!--posts--><a class="post-card" href="blog.html#promoted-at-work-and-at-home"><div class="shots n2"><img src="images/post-hydro.webp" alt="Ibrija in a red helmet, safety glasses and a high-visibility jacket" width="272" height="321" loading="lazy"><img src="images/post-family.webp" alt="Ibrija at home, holding her baby" width="271" height="321" loading="lazy"></div>
-<div class="post-text"><p class="when">October 2026</p><h3>I am delighted to share that I recently got promoted in both professional and personal life.</h3><p class="clip">Professionally, I am a Senior Internal Auditor at Norsk Hydro now, an organisation I&#39;m grateful to be part of and where I continue to grow and thrive. Auditing diverse processes across Hydro has given me invaluable opportunities to experience its operations across the globe, collaborate with talented colleagues, and gain a deeper understanding of the entire aluminium value chain- from bauxite mining in Brazil and aluminium smelters in Norway to plants in Poland and Germany, and extrusion operations in Europe and beyond. I&#39;m fortunate to work alongside such a wonderful team and learn something new from my colleagues every day.</p><span class="more">Read the full post</span></div></a><!--/posts--></div>
+<div class="post-text"><p class="when">October 2026</p><h3>I am delighted to share that I recently got promoted in both professional and personal life.</h3><p class="clip">Professionally, I am a Senior Internal Auditor at Norsk Hydro now, an organisation I&#39;m grateful to be part of and where I continue to grow and thrive. Auditing diverse processes across Hydro has given me invaluable opportunities to experience its operations across the globe, collaborate with talented colleagues, and gain a deeper understanding of the entire aluminium value chain- from bauxite mining in Brazil and aluminium smelters in Norway to plants in Poland and Germany, and extrusion operations in Europe and beyond. I&#39;m fortunate to work alongside such a wonderful team and learn something new from my colleagues every day.</p><span class="more">Read the full post</span></div></a><a class="post-card" href="blog.html#communication-workshop"><div class="shots n2"><img src="images/post-workshop-1.webp" alt="Halvor Molland and Therese Rød Holm at the workshop" width="334" height="500" loading="lazy"><img src="images/post-workshop-2.webp" alt="Ibrija taking a selfie with Halvor and Therese" width="165" height="246" loading="lazy"></div>
+<div class="post-text"><p class="when">Mid 2026</p><h3>A communication workshop for auditors</h3><p class="clip">It was a great experience having Therese Rød Holm and Halvor Molland from Hydro Group Communcations team for a workshop with our team of internal auditors and investigators at Hydro yesterday. We gained valuable insights on the power of communication, ways to strengthen stakeholder engagement, build good relationships and how to handle high pressure crisis situations. We had role play exercises which provided practical and hands-on way to navigate challenging conversations as an auditor. I&#39;m looking forward to apply these learnings to enhance our work at internal audit and collaboration across the organization.</p><span class="more">Read the full post</span></div></a><a class="post-card" href="blog.html#oslo-business-forum-2025"><div class="shots n1"><img src="images/post-oslo-forum.webp" alt="Oslo Business Forum 2025 card: I will be there, Nova Spektrum, 24 - 25 September 2025, Ibrija Musfique" width="502" height="498" loading="lazy"></div>
+<div class="post-text"><p class="when">September 2025</p><h3>Oslo Business Forum 2025</h3><p class="clip">Excited to attend the Oslo Business Forum tomorrow with my colleagues from Norsk Hydro. Looking forward to the networking with inspiring professionals and gaining fresh perspectives on leadership and innovation.</p><span class="more">Read the full post</span></div></a><!--/posts--></div>
   </div>
 </section>
 

@@ -9,7 +9,13 @@ if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 export const glide = (el, done) => {
   const offset = -Math.min(innerHeight * 0.18, 150) * (el.matches('section') ? 0 : 1);
-  if (lenis) lenis.scrollTo(el, { offset, duration: 1.3, onComplete: done });
+  const top = el.getBoundingClientRect().top + offset;
+  /* Far away: cross-fade straight there instead of rushing past everything in between. */
+  if (Math.abs(top) > innerHeight * 5) {
+    const go = () => { if (lenis) lenis.scrollTo(top + scrollY, { immediate: true, force: true }); else scrollTo({ top: top + scrollY, behavior: 'instant' }); done?.(); };
+    if (document.startViewTransition && !still) document.startViewTransition(go); else go();
+  }
+  else if (lenis) lenis.scrollTo(el, { offset, duration: 1.3, onComplete: done });
   else {
     scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: still ? 'auto' : 'smooth' });
     if (done) setTimeout(done, still ? 0 : 700);

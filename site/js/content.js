@@ -17,6 +17,8 @@ export const careerHTML = career => career.map(c => `<article class="job">
 <div class="roles">${c.roles.map(r => `<div class="role card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><p class="when">${esc([r.when, r.note].filter(Boolean).join(' • '))}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`).join('')}</div>
 </article>`).join('\n');
 
+const whenLine = p => `<p class="when">${esc(p.when || niceDate(p.date))}</p>${p.source ? `<p class="source">Written by ${esc(p.source)}, shared by Ibrija</p>` : ''}`;
+
 /* A post without a title uses its first paragraph as the heading. */
 export const splitPost = p => {
   const parts = p.text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
@@ -28,12 +30,12 @@ const photo = (p, lazy = true) => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" 
 export const postCard = p => {
   const { head, parts } = splitPost(p);
   return `<a class="post-card" href="blog.html#${esc(p.id)}">${p.photos.length ? `<div class="shots n${Math.min(p.photos.length, 2)}">${p.photos.slice(0, 2).map(x => photo(x)).join('')}</div>` : ''}
-<div class="post-text"><p class="when">${niceDate(p.date)}</p><h3>${esc(head)}</h3>${parts[0] ? `<p class="clip">${esc(parts[0])}</p>` : ''}<span class="more">Read the full post</span></div></a>`;
+<div class="post-text">${whenLine(p)}<h3>${esc(head)}</h3>${parts[0] ? `<p class="clip">${esc(parts[0])}</p>` : ''}<span class="more">Read the full post</span></div></a>`;
 };
 export const postFull = p => {
   const { head, parts } = splitPost(p);
-  return `<article class="post" id="${esc(p.id)}"><p class="when">${niceDate(p.date)}</p><h2>${esc(head)}</h2>
-${p.photos.length ? `<div class="shots n${Math.min(p.photos.length, 3)}">${p.photos.map(x => photo(x)).join('')}</div>` : ''}
+  return `<article class="post" id="${esc(p.id)}">${whenLine(p)}<h2>${esc(head)}</h2>
+${p.photos.length ? `<div class="shots n${Math.min(p.photos.length, 3)}${p.photos.length === 3 ? (p.photos[0].w < p.photos[0].h ? ' tall' : ' wide') : ''}">${p.photos.map(x => photo(x)).join('')}</div>` : ''}
 <div class="prose">${parts.map(s => `<p>${link(esc(s)).replace(/\n/g, '<br>')}</p>`).join('')}</div></article>`;
 };
 

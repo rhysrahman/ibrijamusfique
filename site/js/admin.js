@@ -90,7 +90,7 @@ const twice = (b, label, run) => {
 };
 
 const postList = () => {
-  $('body').innerHTML = `<button class="go" type="button" id="new">Write a new post</button>${data.posts.map(p => `<div class="panel item">${p.photos[0] ? `<img src="${esc(p.photos[0].src)}" alt="">` : ''}<div><strong>${esc(splitPost(p).head)}</strong><span class="hint">${niceDate(p.date)}</span></div><button class="plain" type="button" data-id="${esc(p.id)}">Edit</button></div>`).join('') || '<p class="panel">No posts yet.</p>'}`;
+  $('body').innerHTML = `<button class="go" type="button" id="new">Write a new post</button>${data.posts.map(p => `<div class="panel item">${p.photos[0] ? `<img src="${esc(p.photos[0].src)}" alt="">` : ''}<div><strong>${esc(splitPost(p).head)}</strong><span class="hint">${esc(p.when || niceDate(p.date))}</span></div><button class="plain" type="button" data-id="${esc(p.id)}">Edit</button></div>`).join('') || '<p class="panel">No posts yet.</p>'}`;
   $('new').onclick = () => {
     const d = new Date();
     postEditor({ id: '', date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, title: '', text: '', country: '', photos: [] });
@@ -151,7 +151,7 @@ const postEditor = p => {
     /* A post dated only by month keeps that unless the date was changed. */
     const date = p.date.length === 7 && $('date').value === `${p.date}-01` ? p.date : $('date').value;
     const id = p.id || `${date}-${crypto.randomUUID().slice(0, 8)}`;
-    const saved = await put(`posts/${id}`, { ...p, date, title: $('title').value, text: $('text').value, country: $('place').value });
+    const saved = await put(`posts/${id}`, { ...p, date, when: date === p.date ? p.when : '', title: $('title').value, text: $('text').value, country: $('place').value });
     data.posts = [saved, ...data.posts.filter(x => x.id !== id)].sort((a, b) => b.date.localeCompare(a.date));
     tab = 'posts'; dashboard();
     toast(isNew ? 'Published. It is on your website now.' : 'Saved. Your website is updated.');

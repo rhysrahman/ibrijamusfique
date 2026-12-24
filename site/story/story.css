@@ -1,0 +1,70 @@
+/* The 3D story. Without WebGL, or when less motion is asked for, it stays a plain illustrated list. */
+.story{--fg:var(--ink);--fg2:var(--soft);--link:var(--green);position:relative;background:var(--mist);color:var(--fg)}
+.story h2{font-size:clamp(3rem,7.2vw,6.4rem);letter-spacing:-.05em;line-height:.95;margin-bottom:.35em}
+.story h3{font-size:clamp(2rem,3.7vw,3.5rem);font-weight:750;letter-spacing:-.04em;line-height:1.02;margin-bottom:.5em}
+.story p{max-width:42ch;line-height:1.5}.story p+p{margin-top:.8em}
+.story a:not(.btn){color:var(--link);font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;display:inline-block;padding:14px 0}
+.story .src{font-size:.85rem;margin-top:14px!important;color:var(--fg2)}.story .src a{padding:0;font-weight:500;text-decoration-thickness:1px}
+.story canvas,.story .ring,.story #again{display:none}
+.ch{max-width:1280px;margin:auto;padding:48px max(5vw,20px)}
+.ch img{border-radius:var(--r);margin-bottom:28px;width:min(100%,900px);height:auto}
+.story .btn{background:var(--green);color:#fff}
+.story .btn::before{background:var(--deep)}
+.ends{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.parts{display:grid;gap:4px;margin-top:20px;max-width:430px}
+.parts details{border-radius:14px;transition:background .4s}
+.parts summary{list-style:none;cursor:pointer;font-weight:700;font-size:1.15rem;padding:10px 16px;min-height:46px;border-radius:14px;transition:background .3s}
+.parts summary::-webkit-details-marker{display:none}
+.parts details>:not(summary){margin-inline:16px}
+.parts details[open]{background:#fff}
+.story .parts a{padding:10px 0 16px;line-height:1.35}
+
+.story.live{height:var(--len,1300vh);transition:color .5s}
+.live .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.live.dark{--fg:#fff;--fg2:#cfe8dc;--link:var(--charge)}
+.live.dark :focus-visible{outline-color:var(--charge)}
+.live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.live canvas.ready{opacity:1}
+.live .chapters{position:absolute;inset:0;height:100vh;height:100svh;pointer-events:none}
+.live .stage{background:var(--bg,#e4ece7)}
+/* A veil in the background colour keeps the words readable where a model passes behind them. */
+.live .chapters::before{content:"";position:absolute;inset:0 auto -20vh 0;width:62vw;background:linear-gradient(90deg,var(--bg,#e4ece7) 45%,transparent);opacity:.86;transition:opacity .4s}
+.live .ch{--y:-50%;position:absolute;left:max(5vw,20px,calc((100vw - 1280px)/2));top:50%;width:min(38vw,520px);padding:0;margin:0;max-width:none;opacity:0;will-change:transform,opacity}
+.live .ch.intro{width:min(50vw,680px)}
+.live .ch.at{pointer-events:none}.live .ch.at :is(a,button,details){pointer-events:auto}
+.live .ch img{display:none}
+.story:not(.live) .moving{display:none}
+.live .btn{background:#fff;color:var(--green)}.live .btn::before{background:var(--charge)}
+.live #again{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:2px solid currentColor;border-radius:16px;background:none;font-weight:700}
+.live.dark .parts details[open]{background:rgb(255 255 255/.1)}
+.live .ring{display:block;position:absolute;right:max(3vw,16px);bottom:max(4vh,24px);width:64px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:currentColor;stroke-width:9;opacity:.16}
+.ring circle+circle{stroke:var(--link);opacity:1;stroke-dasharray:0 100;stroke-linecap:round}
+@media(hover:hover){.parts summary:hover{background:rgb(10 92 70/.08)}.dark .parts summary:hover{background:rgb(255 255 255/.1)}}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .live .chapters::before{inset:46% 0 -20vh;width:auto;background:linear-gradient(0deg,var(--bg,#e4ece7) 62%,transparent)}
+  .live .ch,.live .ch.intro{--y:0px;left:max(5vw,20px);right:max(5vw,20px);width:auto;top:auto;bottom:max(3svh,18px);max-width:600px}
+  .live .ch.intro{bottom:auto;top:max(12svh,84px)}
+  .live.opening .chapters::before{opacity:0}
+  .story h3{font-size:clamp(1.7rem,6.6vw,2.8rem);margin-bottom:.35em}
+  .live p{font-size:1rem;line-height:1.42}.live p+p{margin-top:.55em}
+  .live a:not(.btn){padding:10px 0}
+  .live .ring{width:38px;bottom:auto;top:84px}
+  .live .ends{margin-top:16px;gap:8px}.live .ends>*{min-height:50px!important;padding:0 18px;font-size:1rem}
+}
+/* Little height or width: the parts become buttons, with the text in one place under them. */
+@media(max-width:760px),(max-aspect-ratio:1/1),(max-height:700px){
+  .live .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-width:none;position:relative;padding-bottom:142px}
+  .live .parts details,.live.dark .parts details[open]{background:none;display:contents}
+  .live .parts summary{font-size:.98rem;padding:9px 13px;min-height:44px;background:rgb(255 255 255/.12)}
+  .live .parts [open] summary{background:var(--charge);color:var(--deep)}
+  .live .parts details[open]::details-content{position:absolute;left:0;right:0;bottom:0;height:134px}
+  .live .parts details>:not(summary){margin-inline:0}
+  .live .parts p{max-width:none}.live .parts a{padding:4px 0}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  .live .chapters::before{inset:0 auto -20vh 0;width:62vw;background:linear-gradient(90deg,var(--bg,#e4ece7) 45%,transparent)}
+  .live .ch,.live .ch.intro{--y:-50%;left:max(5vw,20px);right:auto;width:44vw;top:50%;bottom:auto}
+  .story h3{font-size:1.5rem}.live p{font-size:.92rem;max-width:36ch}.live .ring{display:none}
+}

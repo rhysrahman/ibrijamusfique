@@ -13,6 +13,8 @@ export function cleanPost(p, id) {
   const date = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(p?.date) ? p.date : '';
   const post = {
     id, date,
+    when: text(p?.when, 40), // shown instead of the date when only a rough one is known
+    source: text(p?.source, 120), // who wrote it, when the post is one she shared
     title: text(p?.title, 160),
     text: text(p?.text, 20000),
     country: /^[A-Z]{2}$/.test(p?.country) ? p.country : '',
