@@ -5,7 +5,8 @@ Personal website of Ibrija Musfique, hosted on Netlify. Plain HTML, CSS and Java
 - `site/`: the public website. `index.html`, `blog.html`, `admin.html`
 - `site/data/content.json`: the career list and posts that ship with the site. After editing, run `npm run prerender`.
 - `site/js/places.js`: countries and their photos
-- `site/story/`: the 3D scroll story, "Follow the metal". It stands alone: delete the block between `<!--story` and `<!--/story-->` in `site/index.html`, the two "Story" menu links and this folder to remove it. `three.js` there is a trimmed build of three 0.188.0
+- `site/story/`: the 3D scroll story, "Follow the metal". It sits between `<!--story` and `<!--/story-->` in `site/index.html`. `three.js` there is a trimmed build of three 0.188.0, also used by `site/lives/`
+- `site/lives/`: the interactive section "One battery, many lives". All its words, weights and choices are in `data.js`; `guide.js` is the 3D Ibrija, `products.js` the 20 things that get made, `scene.js` the stage and the recycling film. Run `npm run prerender` after changing `data.js`
 - `netlify/`: the function behind `/api`, which saves posts, photos and career changes in Netlify Blobs
 
 ## Admin page

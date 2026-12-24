@@ -1,0 +1,50 @@
+/* The words and choices. Weights: a 400 kg, 50 kWh Volkswagen battery. */
+export const PARTS = [
+  { id: 'case', name: 'Case and cooling plate', kg: '126 kg', of: ['aluminium'], take: 'First the lid comes off. The case, the frame and the cooling plate under the cells are all aluminium.' },
+  { id: 'cells', name: 'Cells', kg: '141 kg', of: ['nico', 'lithium', 'manganese', 'graphite'], ask: 'This is where the energy is stored. Crushed cells leave a dark powder called black mass, with all of these inside. Which one shall we follow?', take: 'The cells come out next. They are fully discharged first, so they are safe to open.' },
+  { id: 'copper', name: 'Copper bars and cables', kg: '22 kg', of: ['copper'], take: 'These thick copper bars carried the current from cell to cell. We unbolt them and lift them out.' },
+  { id: 'plastic', name: 'Plastic parts', kg: '21 kg', of: ['plastic'], take: 'Covers, clips and holders are plastic. They come off and go into their own pile.' },
+  { id: 'board', name: 'Electronics', kg: '', of: ['gold'], take: 'This circuit board looked after the battery. It has thin layers of copper and gold inside.' },
+];
+
+export const MATERIALS = {
+  aluminium: { name: 'Aluminium', kg: '126 kg', make: ['frame', 'can', 'bike'], ask: 'The case is aluminium. It can be melted and shaped again and again. What should it become?',
+    crush: 'The case is shredded into small, clean chips.', back: 'The chips melt into fresh metal. This takes about 5% of the energy of making aluminium from ore.' },
+  copper: { name: 'Copper', kg: '22 kg', make: ['motor', 'cable', 'heatpump'], ask: 'Copper keeps all its qualities, however often it is recycled. What should it become?',
+    crush: 'Shredding frees the copper from everything it was attached to.', back: 'The copper is melted and refined. Recycling it needs about 85% less energy than starting from ore.' },
+  nico: { name: 'Nickel and cobalt', kg: '50 kg', make: ['aaa', 'carcell', 'turbine', 'vase'], ask: 'Nickel and cobalt are the most valuable metals in the cell. What should they become?',
+    crush: 'The cells are crushed. Copper, aluminium and plastic are sorted out, and black mass is left.', back: 'An acid bath dissolves the powder, so the metals can be separated. I am a named inventor on a patent application for removing fluoride at this stage.' },
+  lithium: { name: 'Lithium', kg: '8 kg', make: ['phone', 'hob', 'bearing'], ask: 'Lithium is the lightest metal there is. What should it become?',
+    crush: 'The cells are crushed. Copper, aluminium and plastic are sorted out, and black mass is left.', back: 'The powder is dissolved. The other metals are taken out first, and lithium is recovered from the liquid that remains.' },
+  manganese: { name: 'Manganese', kg: '12 kg', make: ['rail', 'aa', 'carcell'], ask: 'Manganese makes steel tough and batteries steady. What should it become?',
+    crush: 'The cells are crushed. Copper, aluminium and plastic are sorted out, and black mass is left.', back: 'Manganese dissolves together with the nickel and cobalt, and is then purified for its next job.' },
+  graphite: { name: 'Graphite', kg: '71 kg', make: ['carcell', 'brake'], ask: 'Graphite is the same stuff as pencil lead. Recycling it is still young, but it works. What should it become?',
+    crush: 'The cells are crushed. Copper, aluminium and plastic are sorted out, and black mass is left.', back: 'Graphite does not dissolve in the bath. It stays behind, is filtered out and cleaned.' },
+  plastic: { name: 'Plastic', kg: '21 kg', make: ['cover', 'crate'], ask: 'Sorted plastic can be melted into something new. What should it become?',
+    crush: 'The plastic is shredded into flakes.', back: 'The flakes are washed and turned into small pellets, ready to melt.' },
+  gold: { name: 'Gold and copper', kg: '', make: ['newboard', 'ring'], ask: 'Circuit boards hold a little gold. It is worth getting back. What should it become?',
+    crush: 'The board is cut into small pieces, and the metal is sorted from the rest.', back: 'The metal is melted and refined, and the gold is separated from the copper.' },
+};
+
+export const PRODUCTS = {
+  frame: { name: 'Frame for a new battery', a: 'Warm aluminium is pressed into long, hollow profiles.', b: 'The profiles are joined into a frame, and cross beams make it strong.', z: 'A battery case that used to be a battery case. That is as circular as it gets.' },
+  can: { name: 'Drink can', a: 'A thin round sheet is punched into a cup and drawn up into a can.', b: 'The lid is folded on, and the can gets its colour.', z: 'You could drink from this, recycle it, and meet the same metal again.' },
+  bike: { name: 'Bicycle', a: 'The metal is drawn into light tubes and welded into a frame.', b: 'Add wheels, handlebars and a saddle, and it is ready to ride.', z: 'From a car battery to a bicycle. I like this one.' },
+  motor: { name: 'Electric motor', a: 'Copper wire is wound into tight coils around a steel ring.', b: 'The rotor slides in. Switch on the current, and the coils make it spin.', z: 'Copper from an old electric car, driving a new one.' },
+  cable: { name: 'Charging cable', a: 'The copper is drawn into long, flexible wire.', b: 'A cover goes around the wire, and a plug goes on the end.', z: 'Old battery metal, now charging new batteries.' },
+  heatpump: { name: 'Heat pump', a: 'A copper pipe is bent into a long coil.', b: 'The coil goes into its case, and a fan moves air across it.', z: 'Copper is very good at moving heat, so it can now help to warm a home.' },
+  aaa: { name: 'AAA rechargeable battery', a: 'The nickel goes onto thin strips. The strips are stacked and rolled up tightly.', b: 'The roll slides into a small steel can. A cap and a label finish it.', z: 'From a 400 kg car battery to one that fits in a remote control.' },
+  carcell: { name: 'New car battery cell', a: 'The recovered material is coated onto thin foils, and the foils are stacked in layers.', b: 'The stack goes into its case, the lid is sealed, and the cell gets its first charge.', z: 'An old cell became a new cell. Northvolt made its first one with fully recycled nickel, manganese and cobalt in 2021.' },
+  turbine: { name: 'Jet engine turbine', a: 'Nickel and cobalt go into an alloy that stays strong when it glows with heat. Each blade is cast on its own.', b: 'The blades are fitted around a disc, one by one, until the wheel is complete.', z: 'The same metals that moved a car can help to lift a plane.' },
+  vase: { name: 'Cobalt blue vase', a: 'A vase takes shape on the wheel.', b: 'Cobalt gives the glaze its deep blue in the heat of the kiln.', z: 'People have used cobalt for blue pottery for many centuries. Now it can come from a car.' },
+  phone: { name: 'Phone', a: 'Lithium goes into a thin, light battery.', b: 'The battery is fitted into the phone, the screen goes on, and it starts to charge.', z: 'Lithium that powered a car, now in your pocket.' },
+  hob: { name: 'Glass cooktop', a: 'A little lithium is melted into the glass, so heat hardly makes it expand.', b: 'The sheet is cooled, cut and fitted. It can go from cold to very hot without cracking.', z: 'Lithium that once stored energy now stands up to the heat of dinner.' },
+  bearing: { name: 'Smooth wheel bearing', a: 'Steel balls are dropped between two rings.', b: 'Lithium grease fills the gaps, and everything turns quietly.', z: 'A tiny amount of lithium keeps a lot of wheels turning.' },
+  rail: { name: 'Railway track', a: 'Manganese is added to molten steel to make it tough. The hot bar is rolled into a rail.', b: 'The rails cool, and are laid on their sleepers.', z: 'From one way to travel to another.' },
+  aa: { name: 'AA battery', a: 'Manganese is pressed into rings and stacked inside a steel can.', b: 'The middle is filled, the cap is sealed, and the label goes on.', z: 'Manganese does a quiet job in the batteries we use every day.' },
+  brake: { name: 'Brake pads', a: 'Graphite is mixed in and pressed into two solid pads.', b: 'The pads go into the brake and grip the disc. Graphite keeps the braking smooth.', z: 'Once it helped a car to go. Now it helps one to stop.' },
+  cover: { name: 'New battery cover', a: 'Melted plastic is pressed between two halves of a mould.', b: 'The mould opens, and a new cover lifts out.', z: 'Back on a battery, doing the same job again.' },
+  crate: { name: 'Storage crate', a: 'Melted plastic is pressed between two halves of a mould.', b: 'The mould opens, and a crate lifts out.', z: 'Useful for collecting old batteries, for example.' },
+  newboard: { name: 'New circuit board', a: 'Thin lines of copper are laid on a board, with gold on the contacts.', b: 'The chips are placed on top, and the board comes to life.', z: 'Metal from old electronics, thinking again.' },
+  ring: { name: 'Gold ring', a: 'A small bead of gold is rolled and bent into a ring.', b: 'It is polished until it shines.', z: 'Nobody will guess that it was once inside a car.' },
+};

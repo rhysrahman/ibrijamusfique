@@ -23,7 +23,7 @@
   <a class="brand" href="#top">Ibrija Musfique</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
   <nav id="links" aria-label="Main">
-    <a href="#about">About</a><a href="#story">Story</a><a href="#career-journey">Career</a><a href="#education">Education</a><a href="#global">Global</a><a href="blog.html">Blog</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#story">Story</a><a href="#lives">Battery</a><a href="#career-journey">Career</a><a href="#education">Education</a><a href="#global">Global</a><a href="blog.html">Blog</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -133,6 +133,18 @@
 </section>
 <script type="module" src="story/story.js"></script>
 <!--/story-->
+
+<!--lives: "One battery, many lives". The words are in lives/data.js-->
+<link rel="stylesheet" href="lives/lives.css">
+<section class="lives" id="lives" aria-label="One battery, many lives">
+  <div class="lives-stage">
+    <canvas id="lives-canvas" aria-hidden="true"></canvas>
+    <div class="lives-panel"><ol id="lives-crumbs" aria-label="Go back"></ol><div id="lives-ui"></div></div>
+  </div>
+  <div class="lives-list"><!--lives-list--><h2>One battery, many lives</h2><dl><dt>Case and cooling plate: aluminium</dt><dd>Can become: frame for a new battery, drink can, bicycle.</dd><dt>Cells: nickel and cobalt</dt><dd>Can become: AAA rechargeable battery, new car battery cell, jet engine turbine, cobalt blue vase.</dd><dt>Cells: lithium</dt><dd>Can become: phone, glass cooktop, smooth wheel bearing.</dd><dt>Cells: manganese</dt><dd>Can become: railway track, AA battery, new car battery cell.</dd><dt>Cells: graphite</dt><dd>Can become: new car battery cell, brake pads.</dd><dt>Copper bars and cables: copper</dt><dd>Can become: electric motor, charging cable, heat pump.</dd><dt>Plastic parts: plastic</dt><dd>Can become: new battery cover, storage crate.</dd><dt>Electronics: gold and copper</dt><dd>Can become: new circuit board, gold ring.</dd></dl><!--/lives-list--></div>
+</section>
+<script type="module" src="lives/lives.js"></script>
+<!--/lives-->
 
 <section class="band career" id="career-journey">
   <div class="wrap">
