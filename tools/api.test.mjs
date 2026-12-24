@@ -13,13 +13,13 @@ const memory = () => {
     setJSON: async (k, data) => { m.set(k, { data, metadata: {} }); },
   };
 };
-const her = { email: 'Editor@example.com', confirmedAt: 'x' };
+const her = { email: 'Editor@example.com' }; // no confirmedAt, as when getUser() falls back to the token
 const make = (user = her, origin = true) => ({ store: memory(), editors: ['editor@example.com'], getUser: async () => user, checkOrigin: () => { if (!origin) throw new Error(); } });
 const call = (d, method, path, body) => handle(new Request(`https://x.test/api/${path}`, { method, body: body === undefined || body instanceof Uint8Array ? body : JSON.stringify(body) }), d);
 const post = { date: '2026-12-24', text: 'Hello', photos: [] };
 
-test('only a confirmed editor from this site can write', async () => {
-  for (const [d, status] of [[make(null), 401], [make({ email: 'a@b.co', confirmedAt: 'x' }), 403], [make({ email: her.email }), 403], [make(her, false), 403]]) {
+test('only a listed editor from this site can write', async () => {
+  for (const [d, status] of [[make(null), 401], [make({ email: 'a@b.co' }), 403], [make(her, false), 403]]) {
     assert.equal((await call(d, 'PUT', 'posts/a', post)).status, status);
     assert.equal((await call(d, 'DELETE', 'posts/a')).status, status);
     assert.equal((await call(d, 'PUT', 'career', [])).status, status);

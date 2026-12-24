@@ -73,7 +73,9 @@ export async function handle(req, { store, getUser, checkOrigin, editors }) {
   /* From here on, only a signed-in editor. */
   const user = await getUser();
   if (!user) return fail(401, 'Please sign in.');
-  if (!user.confirmedAt || !editors.includes((user.email || '').toLowerCase())) return fail(403, 'This account cannot edit the website.');
+  /* user.confirmedAt is not checked: getUser() omits it when it falls back to the token's claims,
+     and Identity only issues tokens to people who have confirmed their address. */
+  if (!editors.includes((user.email || '').trim().toLowerCase())) return fail(403, `You are signed in as ${user.email || 'an account with no email address'}, which cannot edit the website.`);
   if (method === 'GET' && what === 'me') return json({ email: user.email });
 
   try { checkOrigin(req); } catch { return fail(403, 'Request blocked.'); }
