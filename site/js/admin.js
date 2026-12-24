@@ -63,7 +63,7 @@ const start = async () => {
 $('out').onclick = async () => { await logout().catch(() => {}); signIn(); };
 const dashboard = () => {
   dirty = false;
-  app.innerHTML = `<h1>Hello, Ibrija</h1><div class="tabs"><button class="plain" type="button" data-tab="posts" aria-pressed="${tab === 'posts'}">Blog posts</button><button class="plain" type="button" data-tab="career" aria-pressed="${tab === 'career'}">Career</button></div><div id="body"></div>`;
+  app.innerHTML = `<h1>Edit your website</h1><div class="tabs"><button class="plain" type="button" data-tab="posts" aria-pressed="${tab === 'posts'}">Blog posts</button><button class="plain" type="button" data-tab="career" aria-pressed="${tab === 'career'}">Career</button></div><div id="body"></div>`;
   app.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { if (leave()) { tab = b.dataset.tab; dashboard(); } }; });
   (tab === 'posts' ? postList : careerEditor)();
 };
@@ -202,7 +202,7 @@ ${c.roles.length > 1 ? `<button class="danger" type="button" data-do="rmrole" da
 try {
   const cb = await handleAuthCallback();
   if (cb) history.replaceState(null, '', location.pathname);
-  if (cb?.type === 'invite' && cb.token) choosePassword('Welcome, Ibrija', pw => acceptInvite(cb.token, pw));
+  if (cb?.type === 'invite' && cb.token) choosePassword('Welcome', pw => acceptInvite(cb.token, pw));
   else if (cb?.type === 'recovery') choosePassword('Set a new password', pw => updateUser({ password: pw }));
   else await start();
 } catch (x) {
