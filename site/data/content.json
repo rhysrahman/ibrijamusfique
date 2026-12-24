@@ -1,0 +1,37 @@
+{
+  "career": [
+    {"company": "Norsk Hydro", "place": "Oslo, Norway", "span": "Full-time • 3 yrs 10 mos", "flag": "no", "roles": [
+      {"id": "senior-internal-auditor", "title": "Senior Internal Auditor", "when": "Aug 2026 - Present", "note": "On-site", "text": "", "battery": "2026"},
+      {"id": "internal-auditor", "title": "Internal Auditor", "when": "Feb 2025 - Present", "note": "", "text": "Perform audits globally across all business areas of Hydro, based on key business risks in Bauxite & Alumina, Aluminum Metal, Hydro Extrusions and Hydro Energy.", "battery": "2025"},
+      {"id": "technology-specialist", "title": "Technology Specialist, Hydro Batteries", "when": "Mar 2023 - Feb 2025", "note": "", "text": "Responsible for battery recycling technology in 'Circular' pillar of Hydro Batteries. Seconded to Hydrovolt as Technical expert to support the Quality control process.", "battery": "2023"}
+    ]},
+    {"company": "Hydrovolt", "place": "Fredrikstad, Viken, Norway", "span": "Full-time • 8 mos", "flag": "no", "roles": [
+      {"id": "technical-expert-consultant", "title": "Technical Expert Consultant", "when": "Jul 2024 - Feb 2025", "note": "", "text": "Seconded from Hydro Batteries to JV Hydrovolt. Supported the Quality control and technology team in recycling.", "battery": "2024"}
+    ]},
+    {"company": "Northvolt", "place": "Sweden", "span": "2 years 11 months", "flag": "se", "roles": [
+      {"id": "quality-control-engineer", "title": "Quality Control Engineer", "when": "Jul 2021 - Apr 2023", "note": "", "text": "Expert in analytical instruments (ICP-OES, ICP-MS, Karl Fischer Titrator, Ion Chromatography, etc.), ensuring optimal battery recycling quality.", "battery": "2021"},
+      {"id": "process-engineer", "title": "Process Engineer – Recycling", "when": "Aug 2020 - Oct 2022", "note": "", "text": "Developed advanced hydrometallurgy processes for lithium-ion battery recycling.", "battery": "2020"},
+      {"id": "hydrometallurgy-researcher", "title": "Hydrometallurgy Researcher", "when": "Jun 2020 – Aug 2020", "note": "", "text": "Led R&D in battery recycling, focusing on AOI leaching, precipitation, ion exchange, and impurity removal to recover raw metals for sustainable battery production. Contributed to the pilot plant startup in Västerås (2020).", "battery": ""}
+    ]},
+    {"company": "KTH Royal Institute of Technology", "place": "Sweden", "span": "8 months", "flag": "se", "roles": [
+      {"id": "graduate-research-assistant", "title": "Graduate Research Assistant", "when": "Jan 2020 – Aug 2020", "note": "", "text": "Conducted gasification experiments in partnership with IKEA and MEWA Energy under Prof. Klas Engvall.", "battery": ""}
+    ]},
+    {"company": "Maruti Suzuki India", "place": "India", "span": "2 years", "flag": "in", "roles": [
+      {"id": "territory-service-manager", "title": "Territory Service Manager", "when": "Jul 2017 – Jul 2019", "note": "", "text": "Managed after-sales quality assurance and technical service for Suzuki vehicles across eastern India.", "battery": "2017"}
+    ]},
+    {"company": "Indian Oil Corporation Limited", "place": "India", "span": "3 months", "flag": "in", "roles": [
+      {"id": "engineering-intern", "title": "Engineering Intern", "when": "May 2016 – Jul 2016", "note": "", "text": "Worked on INDMAX technology for refining processes supporting India's \"Make in India\" initiative.", "battery": ""}
+    ]},
+    {"company": "IIT Guwahati", "place": "India", "span": "3 months", "flag": "in", "roles": [
+      {"id": "research-intern", "title": "Research Intern", "when": "May 2015 – Jul 2015", "note": "", "text": "Conducted structural characterization of polymers using FTIR spectroscopy.", "battery": ""}
+    ]}
+  ],
+  "posts": [
+    {"id": "promoted-at-work-and-at-home", "date": "2026-10", "title": "", "country": "",
+     "text": "I am delighted to share that I recently got promoted in both professional and personal life.\n\nProfessionally, I am a Senior Internal Auditor at Norsk Hydro now, an organisation I'm grateful to be part of and where I continue to grow and thrive. Auditing diverse processes across Hydro has given me invaluable opportunities to experience its operations across the globe, collaborate with talented colleagues, and gain a deeper understanding of the entire aluminium value chain- from bauxite mining in Brazil and aluminium smelters in Norway to plants in Poland and Germany, and extrusion operations in Europe and beyond. I'm fortunate to work alongside such a wonderful team and learn something new from my colleagues every day.\n\nPersonally, I have embraced a new rewarding role of becoming a mother. Welcoming our beautiful baby boy into the world after a long, intense labour in Norway is an experience I will cherish forever. My husband and I are now enjoying this wonderful new chapter, finding joy in the little moments, navigating sleepless nights, and learning from the tiniest, yet most influential manager in our household!\n\nAs I enjoy this precious time with my little one, I look forward to returning to Hydro next year with renewed energy and a whole new perspective on life.\n\nGrateful for the opportunities, the people, and the experiences that continue to shape my journey — both at work and at home.",
+     "photos": [
+       {"src": "images/post-hydro.webp", "w": 272, "h": 321, "alt": "Ibrija in a red helmet, safety glasses and a high-visibility jacket"},
+       {"src": "images/post-family.webp", "w": 271, "h": 321, "alt": "Ibrija at home, holding her baby"}
+     ]}
+  ]
+}
