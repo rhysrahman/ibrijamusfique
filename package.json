@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tools/api.test.mjs",
+    "test": "node --test tools/api.test.mjs tools/journal.test.mjs",
     "prerender": "node tools/prerender.mjs"
   },
   "dependencies": {

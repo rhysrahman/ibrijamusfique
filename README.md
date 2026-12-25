@@ -1,6 +1,6 @@
 # ibrija.com
 
-Personal website of Ibrija Musfique, hosted on Netlify. Plain HTML, CSS and JavaScript, plus one small function for the admin page.
+Personal website of Ibrija Musfique, hosted on Netlify. Plain HTML, CSS and JavaScript, plus two small functions, for the admin page and the private journal.
 
 - `site/`: the public website. `index.html`, `blog.html`, `admin.html`
 - `site/data/content.json`: the career list and posts that ship with the site. After editing, run `npm run prerender`.
@@ -13,9 +13,14 @@ Personal website of Ibrija Musfique, hosted on Netlify. Plain HTML, CSS and Java
 
 Ibrija signs in at `/admin` with Netlify Identity. Only confirmed accounts listed in the `EDITOR_EMAILS` variable can edit (separate addresses with commas). Without that variable, only the public contact address can. What is saved there replaces the matching content in `content.json`.
 
-## Private journal (demo)
+## Private journal
 
-`/journal` shows how voice notes sent through Telegram would become a diary only Ibrija can open. It is a demo: the entries are made up, the Telegram chat is simulated, and changes last until the browser tab is closed. The entries are in `netlify/lib/journal-sample.mjs` and `/api/journal` sends them only to an account in `EDITOR_EMAILS`. The page is not linked from the public site. Never put real entries in this repository. To remove the demo, delete `site/journal.html`, `site/js/journal.js`, `site/css/journal.css`, the sample file, its line in `netlify/lib/api.mjs`, the `/journal*` headers and the link in `site/admin.html`.
+`/journal` is Ibrija's private journal: voice notes written down as text, photos, a section for her son, and goals with dates. It has nothing to do with the blog. It uses its own function (`netlify/functions/journal.mjs`, `/journal-api`) and its own Netlify Blobs store (`journal`), and no public page reads either.
+
+- Only accounts in the `JOURNAL_OWNER` variable can open real entries; without it, only the public contact address can. Other accounts in `EDITOR_EMAILS` see made-up sample days (`netlify/lib/journal-sample.mjs`), and what they add stays in their open page.
+- Speech becomes text through Cloudflare Workers AI (Whisper), using `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Without them recordings are still saved and can be written down later. Changing a variable needs a new deploy.
+- Entries are not encrypted beyond what Netlify does, so whoever owns the Netlify account can technically reach them.
+- Never put real entries, photos or recordings in this repository.
 
 ## Checks
 

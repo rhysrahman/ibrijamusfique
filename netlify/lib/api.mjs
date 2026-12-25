@@ -1,5 +1,3 @@
-import { sample } from './journal-sample.mjs';
-
 /* Everything the public pages read and the admin page writes.
    Storage keys: career, post/<id>, image/<id>. */
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
@@ -81,8 +79,6 @@ export async function handle(req, { store, getUser, checkOrigin, editors }) {
      and Identity only issues tokens to people who have confirmed their address. */
   if (!editors.includes((user.email || '').trim().toLowerCase())) return fail(403, `You are signed in as ${user.email || 'an account with no email address'}, which cannot edit the website.`);
   if (method === 'GET' && what === 'me') return json({ email: user.email });
-  /* The journal demo: made-up entries only. The real journal needs its own list of who may open it. */
-  if (method === 'GET' && what === 'journal' && !id) return json(sample);
 
   try { checkOrigin(req); } catch { return fail(403, 'Request blocked.'); }
 
