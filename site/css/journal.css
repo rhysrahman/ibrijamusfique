@@ -1,0 +1,92 @@
+/* Follows the phone's own light or dark setting, since a lot of this is read at night.
+   A filled wave means the day has been checked off. */
+:root{--paper:#fff;--fill:var(--green);--on:#fff;--pale:#a9c2b7;--quiet:#e3ebe6}
+@media(prefers-color-scheme:dark){:root{
+  color-scheme:dark;--paper:#0d2a21;--mist:#092019;--line:#1f4438;--ink:#e4eee8;--soft:#a3b9af;
+  --green:#6fe3b0;--deep:#97edc7;--on:#07251b;--pale:#4a7566;--quiet:#1a3f33}}
+body{background:var(--mist)}
+main{max-width:1160px;margin-inline:auto;padding:0 max(4vw,16px) 80px}
+main h1{font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:-.05em;line-height:1}
+main h2{font-size:1.35rem;letter-spacing:-.02em;font-weight:700}
+.soft{color:var(--soft);font-size:.95rem}
+.wait{padding:20vh 0;text-align:center}
+.go,.plain{min-height:50px;padding:0 22px;border:0;border-radius:14px;font-weight:650}
+.go{background:var(--fill);color:var(--on)}.go:hover{background:var(--deep)}
+.plain{background:var(--quiet)}.plain:hover{background:var(--line)}
+button:disabled{opacity:.55}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--soft);border-radius:12px;padding:12px 14px;min-height:52px;margin-bottom:18px}
+.err{color:#a4262c;font-weight:600}
+@media(prefers-color-scheme:dark){.err{color:#ffb4a9}}
+
+.gate{max-width:420px;margin:0 auto;padding:14vh 0 40px}
+.gate h1{font-size:2.6rem}.gate h1+p{margin:16px 0 28px;color:var(--soft)}
+.gate .err:not(:empty){margin-bottom:14px}
+.gate .go{width:100%}.gate .text-link{display:block;text-align:center;margin-top:10px}
+
+.demo{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.demo button{background:none;border:0;padding:8px 0;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:clamp(22px,4vw,44px) 0 clamp(20px,3vw,36px)}
+
+.book{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+#talk{width:100%;min-height:60px;font-size:1.08rem;margin-bottom:28px}
+.names,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.names{margin:16px 0 4px;font-size:.8rem;color:var(--soft);text-align:center}
+.grid>*{display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:62px;padding:6px 3px 8px;border:0;border-radius:10px;background:none;font-size:.82rem;line-height:1.2}
+.grid b{font-weight:500;white-space:nowrap}
+.grid>span{color:var(--soft)}.grid .later{opacity:.45}
+.grid .now{box-shadow:inset 0 0 0 1.5px var(--pale)}
+.grid button{background:var(--paper)}.grid button b{font-weight:700}
+.grid button:hover{background:var(--quiet)}
+.grid [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--green)}
+.wave{display:flex;align-items:center;gap:2px;height:26px}
+.wave i{display:block;width:3px;min-height:3px;border-radius:3px;background:var(--pale);transition:background .5s var(--ease)}
+.done .wave i{background:var(--green)}
+#firsts{margin-top:32px}
+#firsts ul{list-style:none;padding:0;margin-top:8px}
+#firsts button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:48px;align-items:center;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+#firsts button:hover span{text-decoration:underline;text-underline-offset:4px}
+#firsts time{color:var(--soft);font-size:.92rem;white-space:nowrap}
+
+#day{background:var(--paper);border-radius:26px;padding:clamp(22px,4.4vw,56px);outline-offset:-3px}
+#day:focus:not(:focus-visible){outline:0}
+#day .date{font-weight:600;color:var(--soft)}
+#day h2{font-size:clamp(2rem,4.4vw,3.3rem);letter-spacing:-.04em;line-height:1.04;margin-top:6px}
+.voice{margin:26px 0 22px}
+.voice .wave{height:64px;gap:0;justify-content:space-between;margin-bottom:10px}
+.voice .wave i{width:clamp(2px,.45vw,5px)}
+.switch{display:inline-flex;background:var(--quiet);border-radius:13px;padding:4px}
+.switch button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;font-weight:600;font-size:.98rem}
+.switch [aria-pressed=true]{background:var(--paper)}
+.words{font-size:clamp(1.12rem,1.5vw,1.25rem);line-height:1.62;max-width:34em;margin:20px 0 28px}
+.words p+p{margin-top:1em}
+.pictures{display:grid;gap:10px;margin-bottom:28px}
+.pictures.n2{grid-template-columns:1fr 1fr}.pictures.n3{grid-template-columns:repeat(3,1fr)}
+figure{margin:0;border-radius:16px;overflow:hidden}
+figure svg{display:block;width:100%;height:100%;aspect-ratio:4/3}
+.pictures.n1{max-width:520px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+#chat{width:min(440px,100vw);height:min(720px,100dvh);max-height:100dvh;padding:0;border:0;border-radius:26px;background:var(--mist);color:var(--ink);overflow:hidden}
+#chat[open]{display:grid;grid-template-rows:auto 1fr auto}
+#chat::backdrop{background:rgb(4 24 18/.62)}
+#chat header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+#chat header strong,#chat header span{display:block;line-height:1.35}
+#chat header span{font-size:.9rem;color:var(--soft)}
+#shut{background:none;border:0;min-height:44px;font-weight:600;color:var(--green)}
+#log{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:12px 15px;border-radius:18px;line-height:1.45}
+.bot{align-self:start;background:var(--paper);border-bottom-left-radius:5px}
+.me{align-self:end;background:#0a5c46;color:#fff;border-bottom-right-radius:5px}
+.me .wave{height:34px;margin-bottom:4px}.me .wave i{background:#cfe8dc}
+.me>span{font-size:.9rem}
+.thumbs{display:flex;gap:6px;margin-top:8px}.thumbs figure{flex:1;max-width:150px;border-radius:10px}
+#foot{display:grid;gap:8px;padding:14px 18px max(14px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+#foot p{text-align:center;padding:12px}
+
+@media(max-width:860px){
+  .book{grid-template-columns:minmax(0,1fr);gap:28px}
+  aside{display:contents}
+  #talk{order:0;margin:0}#weeks{order:1}#day{order:2;margin-inline:calc(-1*max(4vw,16px));border-radius:0}#firsts{order:3;margin-top:0}
+}
+@media(max-width:480px){#chat{height:100dvh;max-width:100vw;border-radius:0;margin:0}.pictures.n3{grid-template-columns:1fr 1fr}}

@@ -17,3 +17,11 @@
   [headers.values]
     X-Frame-Options = "DENY"
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/journal*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"

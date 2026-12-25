@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { handle } from '../netlify/lib/api.mjs';
+import { sample } from '../netlify/lib/journal-sample.mjs';
 
 const memory = () => {
   const m = new Map();
@@ -54,4 +56,22 @@ test('career roles get unique ids', async () => {
   const r = await (await call(make(), 'PUT', 'career', [{ company: 'A', roles: [{ title: 'B' }, { title: 'B', battery: '2026' }] }])).json();
   assert.deepEqual(r[0].roles.map(x => x.id), ['a-b', 'a-b-2']);
   assert.equal((await call(make(), 'PUT', 'career', [])).status, 400);
+});
+test('journal entries are sent only to a listed account', async () => {
+  for (const [user, status] of [[null, 401], [{ email: 'a@b.co' }, 403]]) {
+    const r = await call(make(user), 'GET', 'journal');
+    assert.equal(r.status, status);
+    assert.deepEqual(Object.keys(await r.json()), ['error']);
+  }
+  const r = await call(make(), 'GET', 'journal');
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal((await r.json()).days.length, sample.days.length);
+});
+test('no journal entry is in the public files', () => {
+  const site = new URL('../site/', import.meta.url);
+  const all = readdirSync(site, { recursive: true }).filter(f => /\.(html|js|json|css)$/.test(f)).map(f => readFileSync(new URL(f, site), 'utf8')).join('');
+  for (const d of [...sample.days, ...sample.notes]) {
+    assert.ok(!all.includes(d.text.slice(0, 40)));
+    if (d.title) assert.ok(!all.includes(d.title));
+  }
 });

@@ -13,6 +13,10 @@ Personal website of Ibrija Musfique, hosted on Netlify. Plain HTML, CSS and Java
 
 Ibrija signs in at `/admin` with Netlify Identity. Only confirmed accounts listed in the `EDITOR_EMAILS` variable can edit (separate addresses with commas). Without that variable, only the public contact address can. What is saved there replaces the matching content in `content.json`.
 
+## Private journal (demo)
+
+`/journal` shows how voice notes sent through Telegram would become a diary only Ibrija can open. It is a demo: the entries are made up, the Telegram chat is simulated, and changes last until the browser tab is closed. The entries are in `netlify/lib/journal-sample.mjs` and `/api/journal` sends them only to an account in `EDITOR_EMAILS`. The page is not linked from the public site. Never put real entries in this repository. To remove the demo, delete `site/journal.html`, `site/js/journal.js`, `site/css/journal.css`, the sample file, its line in `netlify/lib/api.mjs`, the `/journal*` headers and the link in `site/admin.html`.
+
 ## Checks
 
 `npm install`, then `npm test`.
